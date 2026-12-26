@@ -156,12 +156,13 @@ html.booting #site { visibility:hidden; }
 .quick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .quick a { min-height:56px; border-radius:14px; background:var(--pale); color:var(--ink); font-size:1rem; line-height:1.4; font-weight:700; text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center; padding:6px; }
 
-.contact { display:flex; flex-direction:column; gap:14px; }
-.contact-name { font-size:1.1875rem; font-weight:700; margin-top:6px; }
-.contact-btns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.contact-btns a { min-height:68px; border-radius:16px; text-decoration:none; font-size:1.1875rem; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:var(--pale); color:var(--ink); }
-.contact-btns a.solid { background:var(--ink); color:#fff; }
-.contact-btns small { font-size:.9375rem; font-weight:400; direction:ltr; }
+.contact { display:flex; align-items:center; justify-content:space-between; gap:14px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px 18px; }
+.contact-txt { min-width:0; }
+.page .contact h2 { font-size:1rem; font-weight:400; line-height:1.7; color:var(--muted); text-wrap:balance; }
+.contact-name { font-size:1.1875rem; font-weight:800; line-height:1.6; margin-top:4px; }
+.contact-icons { display:flex; gap:10px; flex-shrink:0; }
+.contact-icons a { width:60px; height:60px; border-radius:20px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; }
+.contact-icons a.wa { background:#1B9A50; }
 
 .quote { background:var(--tint); border-radius:20px; padding:26px 22px; text-align:center; }
 .quote p { margin:0 0 12px; font-size:1.25rem; font-weight:700; line-height:1.9; }
@@ -197,6 +198,8 @@ html.booting #site { visibility:hidden; }
 .chat-msg { padding:12px 16px; border-radius:14px; max-width:85%; line-height:1.7; }
 .msg-bot { background:#fff; align-self:flex-start; }
 .msg-bot a { display:inline-block; padding:6px 0; color:var(--label); font-weight:700; }
+.link-btn { display:block; width:100%; min-height:48px; margin-top:10px; border:0; background:none; color:var(--label); font-size:1.0625rem; font-weight:700; text-decoration:underline; text-underline-offset:5px; cursor:pointer; }
+.link-btn:disabled { opacity:.6; }
 .bot-prev { margin-top:10px; padding:14px 16px; border-radius:12px; background:var(--pale); line-height:1.8; }
 .bot-prev a { color:var(--label); font-weight:700; }
 .msg-user { background:var(--label); color:#fff; align-self:flex-end; }
@@ -408,13 +411,13 @@ html.booting #site { visibility:hidden; }
                 </section>
 
                 <section class="contact">
-                    <div>
+                    <div class="contact-txt">
                         <h2 id="contactTitleTxt">للاستفسار التواصل مع وكيل المدرسة</h2>
                         <div class="contact-name" id="contactNameTxt"></div>
                     </div>
-                    <div class="contact-btns">
-                        <a class="solid" id="contactWaLink" target="_blank" rel="noopener" href="https://wa.me/966555578299">واتساب <small id="contactWaText">966555578299</small></a>
-                        <a id="contactPhoneLink" href="tel:0555578299">اتصال <small id="contactPhoneText">0555578299</small></a>
+                    <div class="contact-icons">
+                        <a class="wa" id="contactWaLink" target="_blank" rel="noopener" href="https://wa.me/966555578299" aria-label="مراسلة وكيل المدرسة عبر الواتساب" title="واتساب"><svg width="36" height="36" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
+                        <a id="contactPhoneLink" href="tel:0555578299" aria-label="الاتصال بوكيل المدرسة" title="اتصال"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h3.500l1.800 4.500-2.300 1.600a12 12 0 0 0 6.400 6.400l1.600-2.300 4.500 1.800V19a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 3 5.700 2 2 0 0 1 5 3.500z"/></svg></a>
                     </div>
                 </section>
 
@@ -572,6 +575,8 @@ html.booting #site { visibility:hidden; }
                 </div>
                 <div id="loginErrMsg" style="color:#e11d48; margin-top:15px; font-weight:bold; display:none; font-size:1.05rem;"></div>
                 <button class="cms-btn" onclick="executeLogin()" id="loginBtnExec" style="margin-top:25px;">دخول <i class="fas fa-sign-in-alt"></i></button>
+                <button type="button" id="resetPassBtn" class="link-btn" onclick="sendPasswordReset()">نسيت كلمة المرور؟</button>
+                <div id="resetMsg" role="status" hidden style="background:var(--pale); color:var(--ink); border-radius:12px; padding:14px 16px; line-height:1.9;"></div>
             </div>
         </div>
     </div>
@@ -1206,6 +1211,23 @@ html.booting #site { visibility:hidden; }
             }).catch(() => { err.innerText = "بيانات الدخول غير صحيحة!"; err.style.display = 'block'; }).finally(() => { btn.innerHTML = 'دخول <i class="fas fa-sign-in-alt"></i>'; btn.disabled = false; });
         }
 
+        function sendPasswordReset() {
+            const email = document.getElementById('loginEmail').value.trim(), btn = document.getElementById('resetPassBtn');
+            const err = document.getElementById('loginErrMsg'), msg = document.getElementById('resetMsg');
+            const fail = t => { err.innerText = t; err.style.display = 'block'; };
+            err.style.display = 'none'; msg.hidden = true;
+            if (!email) { fail('اكتب بريدك في خانة البريد أولًا، ثم اضغط «نسيت كلمة المرور؟»'); document.getElementById('loginEmail').focus(); return; }
+            btn.disabled = true; btn.innerText = 'جاري الإرسال...'; auth.languageCode = 'ar';
+            const done = () => { msg.innerText = 'إذا كان هذا البريد مسجلًا، فستصلك رسالة لتعيين كلمة مرور جديدة. ابحث أيضًا في الرسائل غير المرغوبة.'; msg.hidden = false; };
+            auth.sendPasswordResetEmail(email).then(done).catch(e => {
+                if (e.code === 'auth/user-not-found') done();
+                else if (e.code === 'auth/invalid-email') fail('صيغة البريد غير صحيحة.');
+                else if (e.code === 'auth/too-many-requests') fail('محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.');
+                else if (e.code === 'auth/network-request-failed') fail('تعذّر الاتصال. تأكد من الإنترنت ثم حاول.');
+                else fail('تعذّر إرسال الرسالة: ' + (e.code || e.message));
+            }).finally(() => { btn.disabled = false; btn.innerText = 'نسيت كلمة المرور؟'; });
+        }
+
         function logoutAdmin() { auth.signOut().then(() => { alert("تم تسجيل الخروج بأمان"); window.location.reload(); }).catch(handleDbError); }
 
         function openChangePasswordModal() {
@@ -1266,8 +1288,8 @@ html.booting #site { visibility:hidden; }
             $('contactTitleTxt').innerText = cfg.contact.title;
             $('contactNameTxt').innerText = cfg.contact.name; $('contactNameTxt').style.color = readableOn(cfg.contact.nameColor, '#ffffff', 'var(--label)');
             const phone = String(cfg.contact.phone || ''), wa = String(cfg.contact.whatsapp || '');
-            $('contactPhoneText').innerText = phone; $('contactPhoneLink').href = 'tel:' + phone.replace(/\s+/g, '');
-            $('contactWaText').innerText = wa; $('contactWaLink').href = 'https://wa.me/' + wa.replace(/\D/g, '');
+            $('contactPhoneLink').href = 'tel:' + phone.replace(/\s+/g, ''); $('contactPhoneLink').hidden = !phone.trim();
+            $('contactWaLink').href = 'https://wa.me/' + wa.replace(/\D/g, ''); $('contactWaLink').hidden = !wa.trim();
 
             if (cfg.chatbot) {
                 $('botNameDisplay').innerText = cfg.chatbot.name || 'المساعد الذكي';
@@ -1666,7 +1688,7 @@ html.booting #site { visibility:hidden; }
             }
             const c = (currentPageConfig && currentPageConfig.contact) || defaultPageConfig.contact;
             const phone = String(c.phone || '').trim(), wa = String(c.whatsapp || '').replace(/[^0-9]/g, '');
-            return `<b>${esc(c.name)}</b>${phone ? `<br>اتصال: <a href="tel:${esc(phone.replace(/ /g, ''))}" dir="ltr">${esc(phone)}</a>` : ''}${wa ? `<br><a href="https://wa.me/${wa}" target="_blank" rel="noopener">مراسلة عبر الواتساب</a>` : ''}`;
+            return `<b>${esc(c.name)}</b>${phone ? `<br><a href="tel:${esc(phone.replace(/ /g, ''))}">اتصال مباشر</a>` : ''}${wa ? `<br><a href="https://wa.me/${wa}" target="_blank" rel="noopener">مراسلة عبر الواتساب</a>` : ''}`;
         }
         function toggleBotMode(n) {
             const auto = document.getElementById('cfgBotMode' + n).value === 'auto', p = document.getElementById('cfgBotPrev' + n);
